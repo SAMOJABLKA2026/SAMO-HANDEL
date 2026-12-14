@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/SAMO-HANDEL/app",
   "name": "SAMO HANDEL",
   "short_name": "SAMO HANDEL",
   "lang": "pl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/SAMO-HANDEL/",
+  "scope": "/SAMO-HANDEL/",
   "display": "standalone",
   "background_color": "#f3f6f3",
   "theme_color": "#173b2b",
