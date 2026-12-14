@@ -49,11 +49,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
 </header>
 <main>
   <section id="home">
-    <div class="welcome">
-      <h2>Witamy w SAMO HANDEL</h2>
-      <p>Wybierz zakładkę, aby przejść do odpowiedniej części aplikacji. To niezależny projekt — nie łączy się z aplikacją SAMO JABŁKA.</p>
-    </div>
-    <div class="grid">
+<div class="grid">
       <button class="tile" onclick="openTab('buyers')"><span class="ico">👥</span><strong>KUPCY</strong><small>Rejestr kupców</small></button>
       <button class="tile" onclick="openTab('suppliers')"><span class="ico">🚚</span><strong>DOSTAWCY</strong><small>Rejestr dostawców</small></button>
       <button class="tile" onclick="openTab('summary')"><span class="ico">📋</span><strong>ZESTAWIENIE DOSTAW</strong><small>Podsumowanie dostaw</small></button>
@@ -73,7 +69,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
     <div id="panelExtra"></div>
   </section>
 </main>
-<footer>SAMO HANDEL · Wersja 3.37 · Niezależny projekt</footer>
+<footer>SAMO HANDEL · Wersja 3.38 · Niezależny projekt</footer>
 <script>
 const companyKey='samo_handel_company_v1';
 function companyLines(){try{const a=JSON.parse(localStorage.getItem(companyKey)||'null');if(Array.isArray(a)&&a.length===6&&a.every(v=>typeof v==='string'))return a;}catch{}return ['SAMO','','','','',''];}
@@ -111,7 +107,7 @@ function openTab(key){
  }
 }
 function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block'}
-function backupData(){return {application:'SAMO HANDEL',version:'3.37',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
+function backupData(){return {application:'SAMO HANDEL',version:'3.38',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
 function backupFilename(){return 'SAMO_HANDEL_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8)+'.json'}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFilename();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let backupFolder=null, backupQueue=Promise.resolve();
@@ -293,7 +289,7 @@ function showShare(text){
  if(navigator.share)tile('Udostępnij','share','#0e7490',async()=>{try{await navigator.share({title:'SAMO',text});dialog.close()}catch(e){if(e.name!=='AbortError')alert('Nie udało się udostępnić. Wybierz inną opcję.')}});
  btn(dialog,'Zamknij',()=>dialog.close(),'secondary');dialog.onclose=()=>dialog.remove();document.body.appendChild(dialog);dialog.showModal();
 }
-async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.37'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
+async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
 
 function kgFmt(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:6})+' kg'}
 function kgInfo(d){let kg=0,missing=0;if(!Array.isArray(d.items)||!d.items.length)return {kg:0,missing:1};for(const x of d.items){const n=Number(x.count),w=Number(x.weight);if(!String(x.fruit||'').trim()||!Number.isFinite(n)||!Number.isFinite(w)||n<=0||w<=0){missing++;continue}kg+=n*w}return {kg,missing}}
