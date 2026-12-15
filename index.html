@@ -69,7 +69,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
     <div id="panelExtra"></div>
   </section>
 </main>
-<footer>SAMO HANDEL · Wersja 3.43 · Niezależny projekt</footer>
+<footer>SAMO HANDEL · Wersja 3.44 · Niezależny projekt</footer>
 <script>
 const companyKey='samo_handel_company_v1';
 function companyLines(){try{const a=JSON.parse(localStorage.getItem(companyKey)||'null');if(Array.isArray(a)&&a.length===6&&a.every(v=>typeof v==='string'))return a;}catch{}return ['SAMO','','','','',''];}
@@ -105,7 +105,7 @@ function openTab(key){
  if(key==='sync'){renderCloud(extra);}
 }
 function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block'}
-function backupData(){return {application:'SAMO HANDEL',version:'3.43',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
+function backupData(){return {application:'SAMO HANDEL',version:'3.44',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
 function backupFilename(){return 'SAMO_HANDEL_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8)+'.json'}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFilename();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let backupFolder=null, backupQueue=Promise.resolve();
@@ -323,7 +323,7 @@ function showShare(text,title='Dostawa'){
  if(navigator.share)tile('Udostępnij','share','#0e7490',async()=>{try{await navigator.share({title:'SAMO',text});dialog.close()}catch(e){if(e.name!=='AbortError')alert('Nie udało się udostępnić. Wybierz inną opcję.')}});
  btn(dialog,'Zamknij',()=>dialog.close(),'secondary');dialog.onclose=()=>dialog.remove();document.body.appendChild(dialog);dialog.showModal();
 }
-async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.41','3.42','3.43'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
+async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.41','3.42','3.43','3.44'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
 
 function kgFmt(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:6})+' kg'}
 function kgInfo(d){let kg=0,missing=0;if(!Array.isArray(d.items)||!d.items.length)return {kg:0,missing:1};for(const x of d.items){const n=Number(x.count),w=Number(x.weight);if(!String(x.fruit||'').trim()||!Number.isFinite(n)||!Number.isFinite(w)||n<=0||w<=0){missing++;continue}kg+=n*w}return {kg,missing}}
@@ -376,19 +376,40 @@ function monthLabel(value){const [year,number]=value.split('-');const names=['st
 function renderMonthly(){const root=document.getElementById('panelExtra');root.replaceChildren();const f=el('form',root);const now=new Date();const month=el('select',el('label',f,'Miesiąc'));const year=field(f,'Rok','number',String(now.getFullYear()));year.min='1900';year.max='9999';year.step='1';function fillMonths(){const selected=month.value.slice(-2)||String(now.getMonth()+1).padStart(2,'0');month.replaceChildren();for(let i=1;i<=12;i++){const value=year.value+'-'+String(i).padStart(2,'0');el('option',month,monthLabel(value)).value=value;}month.value=year.value+'-'+selected;}fillMonths();year.onchange=()=>{if(year.checkValidity()&&year.value){fillMonths();refresh();}};const result=el('div',root);function groups(){return monthlyGroups().filter(g=>g.date.slice(0,7)===month.value)}let accountingOpen=false;function refresh(){result.replaceChildren();renderMonthlyTable(result,groups(),month.value,false,refresh);const section=el('details',result);section.className='month-card';section.open=accountingOpen;section.ontoggle=()=>{accountingOpen=section.open;};el('summary',section,'ZESTAWIENIE DLA KSIĘGOWOŚCI');renderAccounting(section,accountingGroups(month.value),month.value,false,refresh);btn(section,'DRUKUJ DLA KSIĘGOWOŚCI',()=>printReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccounting(p,accountingGroups(month.value),month.value,true)));btn(section,'WYŚLIJ DLA KSIĘGOWOŚCI',()=>shareBuiltReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccounting(p,accountingGroups(month.value),month.value,true)));}month.onchange=refresh;submit(f,'Pokaż miesiąc',refresh);btn(f,'DRUKUJ MIESIĄC',()=>printReport('Miesięczne zestawienie – '+monthLabel(month.value),p=>renderMonthlyTable(p,groups(),month.value,true,()=>{})));refresh();}
 function reportText(root){return [...root.querySelectorAll('h2,h3,h4,p,table')].map(n=>n.tagName==='TABLE'?[...n.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join(' | ')).join('\n'):n.textContent.trim()).filter(Boolean).join('\n\n');}
 function shareBuiltReport(title,build){const temp=document.createElement('div');build(temp);showShare('SAMO HANDEL – '+title+'\n\n'+reportText(temp),title);}
+function accountingValues(g){
+ const map=new Map();let missing=0;
+ for(const {supplier,delivery} of g.matches){const info=kgInfo(delivery);const v=map.get(supplier)||{name:supplier,kg:0,missing:0};v.kg+=info.kg;v.missing+=info.missing;missing+=info.missing;map.set(supplier,v);}
+ const list=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'pl'));
+ const supplierKg=list.reduce((n,v)=>n+v.kg,0);
+ const wzMatches=g.period?matchingDeliveries(g.b,g.period.start,g.period.end):[];
+ const rows=buyerSalesRows(wzMatches);const buyerKg=rows.length?rows.reduce((n,v)=>n+v.kg,0):null;
+ const wzMissing=wzMatches.some(m=>kgInfo(m.delivery).missing>0);
+ const diff=buyerKg===null?null:buyerKg-supplierKg;
+ const valid=buyerKg!==null&&!missing&&!wzMissing&&!g.overlap;
+ return {list,supplierKg,buyerKg,diff,valid,missing,wzMissing};
+}
 function renderAccounting(parent,groups,month,printing=false,refresh=()=>{}){
  el('h3',parent,'ZESTAWIENIE DLA KSIĘGOWOŚCI – '+monthLabel(month));
- el('p',parent,'Data załadunku domyślnie oznacza koniec okresu kupca. Wpisz rzeczywistą datę i niezależną wagę z dokumentu kupca. Brak wagi nie oznacza zgodności. Bez cen i kwot.');
- const list=groups.slice().sort((a,b)=>(a.b.monthlyMeta?.[a.key]?.accountingDate||a.date).localeCompare(b.b.monthlyMeta?.[b.key]?.accountingDate||b.date)||a.b.name.localeCompare(b.b.name,'pl'));
- const wrap=el('div',parent);wrap.style.overflowX='auto';const t=el('table',wrap);t.className='buyer-totals';const head=el('tr',el('thead',t));['Data załadunku','Kupiec','Okres','Kg kupca (rzeczywiste)','Kg dostawców','Różnica kg','Kontrola'].forEach(x=>el('th',head,x));const body=el('tbody',t);let totalB=0,totalS=0,missing=0,bad=0;
- for(const g of list){const v=monthlyValues(g),m=v.meta;const known=Number.isFinite(m.accountingKg)&&m.accountingKg>=0;const d=known?m.accountingKg-v.kg:null;const valid=known&&!v.missing&&!g.overlap;totalS+=v.kg;if(known)totalB+=m.accountingKg;if(!valid)missing++;else if(Math.abs(d)>1e-6)bad++;
- const tr=el('tr',body);const dayCell=el('td',tr);const persist=(k,val)=>{g.b.monthlyMeta??={};g.b.monthlyMeta[g.key]??={};g.b.monthlyMeta[g.key][k]=val;save();refresh();};
- if(printing)dayCell.textContent=m.accountingDate||g.date;else{const i=el('input',dayCell);i.type='date';i.value=m.accountingDate||g.date;i.onchange=()=>{if(i.value)persist('accountingDate',i.value);};}
- el('td',tr,g.b.name);el('td',tr,g.period?g.period.start+' – '+g.period.end:g.date);const weight=el('td',tr);
- if(printing)weight.textContent=known?kgFmt(m.accountingKg):'Brak';else{const i=el('input',weight);i.type='number';i.min='0';i.step='any';i.placeholder='Wpisz kg';i.value=known?String(m.accountingKg):'';i.onchange=()=>{if(i.value==='')persist('accountingKg',null);else if(i.checkValidity()&&Number.isFinite(i.valueAsNumber))persist('accountingKg',i.valueAsNumber);};}
- el('td',tr,kgFmt(v.kg));el('td',tr,valid?kgFmt(Math.abs(d)<1e-6?0:d):'—');const status=el('td',tr,!valid?'DO SPRAWDZENIA':Math.abs(d)<1e-6?'ZGODNE':'NIEZGODNE');status.style.color=valid&&Math.abs(d)<1e-6?'#087b36':'#b51b1b';}
- const foot=el('tr',el('tfoot',t));['RAZEM','','',kgFmt(totalB)+(missing?' (znane)':''),kgFmt(totalS),missing?'—':kgFmt(totalB-totalS),!list.length?'BRAK DOSTAW':missing?'Niepełne dane: '+missing:bad?'Niezgodne: '+bad:'ZGODNE'].forEach(x=>el('th',foot,x));
- if(!list.length)el('p',parent,'Brak dostaw w wybranym miesiącu.');
+ el('p',parent,'Kilogramy kupca pobierane automatycznie z wyliczenia WZ w KUPCY. WZ korzysta z danych dostawców, więc kontrola dotyczy zgodności zapisów w programie, a nie niezależnego ważenia. Bez cen i kwot.');
+ const date=g=>g.b.monthlyMeta?.[g.key]?.accountingDate||g.date;
+ const list=groups.slice().sort((a,b)=>date(a).localeCompare(date(b))||a.b.name.localeCompare(b.b.name,'pl'));
+ let totalB=0,totalS=0,missing=0,bad=0;
+ function status(target,text,ok){const p=el('p',target,text);p.className='kg-status '+(ok?'kg-ok':'kg-bad');}
+ const difference=d=>kgFmt(Math.abs(d)<1e-6?0:d);
+ for(const g of list){const v=accountingValues(g);const card=el('section',parent);card.className='month-card';
+ el('h4',card,date(g)+' | '+g.b.name);el('p',card,'Okres dostawy: '+(g.period?g.period.start+' – '+g.period.end:g.date));
+ if(!printing){const input=field(card,'Data załadunku','date',date(g));input.onchange=()=>{if(input.value){g.b.monthlyMeta??={};g.b.monthlyMeta[g.key]??={};g.b.monthlyMeta[g.key].accountingDate=input.value;save();refresh();}};}
+ el('p',card,'Kilogramy kupca (WZ): '+(v.buyerKg===null?'Brak WZ dla okresu':kgFmt(v.buyerKg)));
+ el('p',card,'Liczba dostawców: '+v.list.length);
+ kgTable(card,['Dostawca','Kilogramy'],v.list.map(x=>[x.name,kgFmt(x.kg)+(x.missing?' (niepełne dane)':'')]),['SUMA DOSTAWCÓW',kgFmt(v.supplierKg)]);
+ kgTable(card,['Kontrola dostawy','Kilogramy'],[['Kupiec – WZ',v.buyerKg===null?'—':kgFmt(v.buyerKg)],['Dostawcy – razem',kgFmt(v.supplierKg)]],['RÓŻNICA (WZ − dostawcy)',v.diff===null?'—':difference(v.diff)]);
+ if(!v.valid){missing++;status(card,'DO SPRAWDZENIA'+(g.overlap?' – nakładające się okresy':v.buyerKg===null?' – brak danych WZ':' – niepełne dane ilościowe'),false);}
+ else if(Math.abs(v.diff)>1e-6){bad++;status(card,'NIEZGODNE – różnica: '+difference(v.diff),false);}else status(card,'OK – kilogramy zgodne',true);
+ if(v.buyerKg!==null)totalB+=v.buyerKg;totalS+=v.supplierKg;
+ }
+ el('h3',parent,'PODSUMOWANIE MIESIĄCA');
+ kgTable(parent,['Pozycja','Kilogramy'],[['Kupcy – WZ',kgFmt(totalB)+(missing?' (dane do sprawdzenia)':'')],['Dostawcy – razem',kgFmt(totalS)]],['RÓŻNICA',missing?'—':difference(totalB-totalS)]);
+ if(!list.length)el('p',parent,'Brak dostaw w wybranym miesiącu.');else if(missing||bad)status(parent,'DO SPRAWDZENIA – niepełne lub nakładające się dostawy: '+missing+'; niezgodne dostawy: '+bad,false);else status(parent,'OK – wszystkie dostawy zgodne',true);
 }
 function accountingGroups(month){return monthlyGroups().filter(g=>(g.b.monthlyMeta?.[g.key]?.accountingDate||g.date).slice(0,7)===month);}
 const monthlyExpanded=new Set();
