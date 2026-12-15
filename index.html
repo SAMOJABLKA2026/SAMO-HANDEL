@@ -69,7 +69,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
     <div id="panelExtra"></div>
   </section>
 </main>
-<footer>SAMO HANDEL · Wersja 3.40 · Niezależny projekt</footer>
+<footer>SAMO HANDEL · Wersja 3.41 · Niezależny projekt</footer>
 <script>
 const companyKey='samo_handel_company_v1';
 function companyLines(){try{const a=JSON.parse(localStorage.getItem(companyKey)||'null');if(Array.isArray(a)&&a.length===6&&a.every(v=>typeof v==='string'))return a;}catch{}return ['SAMO','','','','',''];}
@@ -105,7 +105,7 @@ function openTab(key){
  if(key==='sync'){renderCloud(extra);}
 }
 function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block'}
-function backupData(){return {application:'SAMO HANDEL',version:'3.40',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
+function backupData(){return {application:'SAMO HANDEL',version:'3.41',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
 function backupFilename(){return 'SAMO_HANDEL_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8)+'.json'}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFilename();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let backupFolder=null, backupQueue=Promise.resolve();
@@ -203,6 +203,20 @@ function completionPanel(parent,title,done,setDone){
 }
 function buyerPeriodKey(b){return JSON.stringify([b.start||'',b.end||''])}
 
+function buyerVisiblePeriods(b){
+ const activeStart=b.start||'',activeEnd=b.end||'',activeKey=buyerPeriodKey(b);
+ const groups=monthlyGroups().filter(g=>g.b===b);
+ const output=[];let activeFound=false;const partial=!!(activeStart||activeEnd)&&!(activeStart&&activeEnd);const partialMatches=[];
+ for(const g of groups){
+  if(g.period){if(g.key===activeKey)activeFound=true;output.push({start:g.period.start,end:g.period.end,matches:g.matches,overlap:g.overlap});}
+  else if(partial&&(!activeStart||g.date>=activeStart)&&(!activeEnd||g.date<=activeEnd)){partialMatches.push(...g.matches);}
+  else output.push({start:g.date,end:g.date,matches:g.matches,overlap:false});
+ }
+ if(partial)output.push({start:activeStart,end:activeEnd,matches:partialMatches,overlap:false});
+ else if(activeStart&&activeEnd&&!activeFound)output.push({start:activeStart,end:activeEnd,matches:[],overlap:false});
+ return output.sort((a,z)=>(a.end||a.start).localeCompare(z.end||z.start)||a.start.localeCompare(z.start));
+}
+
 function renderBuyers(){
  const root=document.getElementById('panelExtra');root.replaceChildren();const f=el('form',root);const n=field(f,'Nazwa kupca','text');n.required=true;
  submit(f,'Dodaj kupca',()=>{const v=n.value.trim();if(!v)return;if(buyers.some(x=>x.name.toLowerCase()===v.toLowerCase())){alert('Taki kupiec już istnieje.');return}buyers.push({name:v,suppliers:[],start:'',end:''});save();renderBuyers()});
@@ -212,7 +226,29 @@ function renderBuyers(){
  btn(box,'Usuń kupca',()=>{if(confirm('Czy na pewno usunąć kupca z rejestru? Dostawy pozostaną u dostawców.')){buyers.splice(i,1);save();renderBuyers()}},'danger');
  const period=el('form',box);const start=field(period,'Data rozpoczęcia dostawy','date',b.start||'');const end=field(period,'Data zakończenia dostawy','date',b.end||'');
  el('h4',box,'Dostawcy – automatyczne zestawienie');const result=el('div',box);
- function refresh(){result.replaceChildren();if(start.value&&end.value&&end.value<start.value){el('p',result,'Data zakończenia nie może być wcześniejsza.');return}b.start=start.value;b.end=end.value;save();const matches=matchingDeliveries(b,b.start,b.end);const key=buyerPeriodKey(b);const content=completionPanel(result,b.name+' | '+(b.start||'od początku')+' – '+(b.end||'bez daty końcowej'),b.completedPeriods?.[key]===true,v=>{b.completedPeriods=b.completedPeriods||{};b.completedPeriods[key]=v;save()});el('p',content,'Liczba dostaw: '+matches.length);btn(content,'DRUKUJ ZESTAWIENIE KUPCA',()=>printReport('Zestawienie kupca – '+b.name, target=>renderKgReport(target,b,b.start,b.end)));renderBuyerGroups(content,matches,b);matches.forEach(({supplier,delivery:d})=>{const row=el('div',content);row.className='delivery';el('strong',row,supplier);el('span',row,'Data dostawy: '+(d.date||d.start));fruitColumn(row,d);btn(row,'Usuń dostawę',()=>{if(confirm('Czy na pewno usunąć tę dostawę? Zniknie również z zakładki DOSTAWCY.')){const owner=suppliers.find(s=>s.buyers.includes(d));if(owner){owner.buyers.splice(owner.buyers.indexOf(d),1);saveSuppliers();refresh()}}},'danger')});if(!matches.length)el('p',content,'Brak dostaw w wybranym okresie.');}
+ function periodView(from,to){
+  const view={name:b.name,start:from,end:to};
+  for(const prop of ['salesPrices','wzMeta','completedPeriods'])Object.defineProperty(view,prop,{get:()=>b[prop],set:v=>{b[prop]=v}});
+  return view;
+ }
+ function renderPeriod(g){
+  const view=periodView(g.start,g.end),key=buyerPeriodKey(view),matches=g.matches;
+  const content=completionPanel(result,b.name+' | '+(view.start||'od początku')+' – '+(view.end||'bez daty końcowej'),b.completedPeriods?.[key]===true,v=>{b.completedPeriods??={};b.completedPeriods[key]=v;save()});
+  el('p',content,'Liczba dostaw: '+matches.length);
+  if(g.overlap)el('p',content,'Uwaga: okresy nakładają się. Dostawy przypisano do okresów zgodnie z zestawieniem miesięcznym.');
+  btn(content,'DRUKUJ ZESTAWIENIE KUPCA',()=>printReport('Zestawienie kupca – '+b.name,target=>renderKgReport(target,view,view.start,view.end,matches)));
+  renderBuyerGroups(content,matches,view);
+  matches.forEach(({supplier,delivery:d})=>{const row=el('div',content);row.className='delivery';el('strong',row,supplier);el('span',row,'Data dostawy: '+deliveryDate(d));fruitColumn(row,d);btn(row,'Usuń dostawę',()=>{if(confirm('Czy na pewno usunąć tę dostawę? Zniknie również z zakładki DOSTAWCY.')){const owner=suppliers.find(s=>s.buyers.includes(d));if(owner){owner.buyers.splice(owner.buyers.indexOf(d),1);saveSuppliers();refresh()}}},'danger')});
+  if(!matches.length)el('p',content,'Brak dostaw w wybranym okresie.');
+ }
+ function refresh(){
+  result.replaceChildren();
+  if(start.value&&end.value&&end.value<start.value){el('p',result,'Data zakończenia nie może być wcześniejsza.');return}
+  if(b.start!==start.value||b.end!==end.value){b.start=start.value;b.end=end.value;save()}
+  const groups=buyerVisiblePeriods(b);
+  if(!groups.length)el('p',result,'Brak dostaw. Wybierz okres lub dodaj dostawę u dostawcy.');
+  groups.forEach(renderPeriod);
+ }
  start.onchange=refresh;end.onchange=refresh;submit(period,'Pokaż dostawy',refresh);refresh();
  if(b.suppliers?.length){const legacy=el('details',box);el('summary',legacy,'Starsze ręczne przypisania (archiwum)');b.suppliers.forEach(d=>el('p',legacy,d.name+' | '+d.start+' — '+(d.end||'w trakcie')))}
  });
@@ -287,15 +323,15 @@ function showShare(text){
  if(navigator.share)tile('Udostępnij','share','#0e7490',async()=>{try{await navigator.share({title:'SAMO',text});dialog.close()}catch(e){if(e.name!=='AbortError')alert('Nie udało się udostępnić. Wybierz inną opcję.')}});
  btn(dialog,'Zamknij',()=>dialog.close(),'secondary');dialog.onclose=()=>dialog.remove();document.body.appendChild(dialog);dialog.showModal();
 }
-async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.40'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
+async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.41'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
 
 function kgFmt(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:6})+' kg'}
 function kgInfo(d){let kg=0,missing=0;if(!Array.isArray(d.items)||!d.items.length)return {kg:0,missing:1};for(const x of d.items){const n=Number(x.count),w=Number(x.weight);if(!String(x.fruit||'').trim()||!Number.isFinite(n)||!Number.isFinite(w)||n<=0||w<=0){missing++;continue}kg+=n*w}return {kg,missing}}
 function kgTable(parent,heads,rows,foot){const wrap=el('div',parent);wrap.style.overflowX='auto';const t=el('table',wrap);t.className='buyer-totals';const h=el('tr',el('thead',t));heads.forEach(v=>el('th',h,v));const body=el('tbody',t);rows.forEach(r=>{const tr=el('tr',body);r.forEach(v=>el('td',tr,String(v)))});if(foot){const tr=el('tr',el('tfoot',t));foot.forEach(v=>el('th',tr,String(v)))}}
-function renderKgReport(parent,b,start,end){
+function renderKgReport(parent,b,start,end,selectedMatches){
  el('h3',parent,'Kupiec: '+b.name);el('p',parent,'Okres: '+(start||'od początku')+' – '+(end||'bez daty końcowej'));
  if(start&&end&&end<start){el('p',parent,'Nieprawidłowy okres.');return}
- const matches=matchingDeliveries(b,start,end);const groups=new Map();let missing=0;for(const m of matches){const v=kgInfo(m.delivery);const g=groups.get(m.supplier)||{count:0,kg:0};g.count++;g.kg+=v.kg;missing+=v.missing;groups.set(m.supplier,g)}
+ const matches=selectedMatches??matchingDeliveries(b,start,end);const groups=new Map();let missing=0;for(const m of matches){const v=kgInfo(m.delivery);const g=groups.get(m.supplier)||{count:0,kg:0};g.count++;g.kg+=v.kg;missing+=v.missing;groups.set(m.supplier,g)}
  const rows=[...groups].sort((a,b)=>a[0].localeCompare(b[0],'pl'));const supplierKg=rows.reduce((n,[,g])=>n+g.kg,0);const buyerKg=buyerSalesRows(matches).reduce((n,x)=>n+x.kg,0);const diff=buyerKg-supplierKg;
  kgTable(parent,['Dostawca','Liczba dostaw','Suma kilogramów'],rows.map(([name,g])=>[name,g.count,kgFmt(g.kg)]),['RAZEM DOSTAWCY',matches.length,kgFmt(supplierKg)]);
  kgTable(parent,['Kontrola zgodności','Kilogramy'],[['Kupiec – suma pozycji WZ',kgFmt(buyerKg)],['Dostawcy – suma dostaw',kgFmt(supplierKg)]],['RÓŻNICA (kupiec − dostawcy)',kgFmt(Math.abs(diff)<1e-8?0:diff)]);
