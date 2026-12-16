@@ -42,6 +42,26 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
 .annual-card{border:1px solid var(--line);border-radius:12px;background:white;margin:18px 0;overflow:hidden}.annual-card>h3{margin:0}.annual-card>p,.annual-detail>p{padding:0 12px}.annual-scroll{overflow-x:auto}.annual-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.annual-table td,.annual-table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.annual-table td:first-child,.annual-table th:first-child{text-align:left;white-space:normal}.annual-table thead,.annual-table tfoot{background:#e8efe9;color:var(--green)}.annual-table tbody tr:nth-child(even){background:var(--bg)}.annual-cost{color:#b51b1b}.annual-profit{color:#087b36;font-weight:bold}.annual-detail{margin:10px}.annual-detail summary{background:#e8efe9}.annual-detail h4{margin:12px 0}@media print{.annual-card{overflow:visible;margin:12px 0}.annual-scroll{overflow:visible}.annual-table{font-size:9pt}.annual-table td,.annual-table th{padding:4px!important;white-space:normal}.annual-card h3,.annual-detail h4{break-after:avoid}.annual-card .month-heading{color:#173b2b;background:#e8efe9}.annual-table tfoot{display:table-row-group}}
 </style><style>@page accounting{size:A4 portrait;margin:10mm} @media print{body>.print-area.accounting-compact{page:accounting;font:10pt/1.18 Arial,sans-serif;color:#111;padding:0}.accounting-compact>h2{font-size:14pt;margin:0 0 3mm;text-align:center}.accounting-compact .ac-note{font-size:8pt;margin:0 0 2mm}.accounting-compact .ac-card{border-top:1px solid #555;padding:1.5mm 0;margin:0}.accounting-compact h4{font-size:10pt;margin:0 0 1mm;break-after:avoid}.accounting-compact p{margin:0.7mm 0;font-size:9pt}.accounting-compact table{margin:0;font-size:10pt}.accounting-compact table td,.accounting-compact table th{border:0;border-bottom:0.5px solid #ccc;padding:0.65mm 1mm;text-align:left}.accounting-compact table td:last-child,.accounting-compact table th:last-child{text-align:right;white-space:nowrap}.accounting-compact table thead,.accounting-compact table tfoot{background:none;color:#111}.accounting-compact table tfoot{display:table-row-group}.accounting-compact .ac-check{font-weight:bold;break-inside:avoid;break-before:avoid}.accounting-compact .ac-total{border-top:1.5px solid #333;margin-top:2mm;padding-top:1.5mm;break-inside:avoid}.accounting-compact .kg-ok{color:#17632d}.accounting-compact .kg-bad{color:#a51e24}.accounting-compact table tr{break-inside:avoid}}</style><style>
 .supplier-month-body{padding:12px}.supplier-month-controls{display:flex;flex-wrap:wrap;gap:12px}.supplier-month-controls label{flex:1;min-width:170px}.supplier-month-controls input,.supplier-month-controls select{width:100%;min-width:0}.supplier-month-day{border:1px solid #dce5dd;border-radius:10px;padding:12px;margin:12px 0}.supplier-month-day h4,.supplier-month-total h4{margin:0 0 8px;color:#b51b1b}.supplier-month-delivery{margin:8px 0}.supplier-month-line{background:#eef3ef;padding:10px;margin:6px 0;border-radius:6px;line-height:1.55;overflow-wrap:anywhere}.supplier-month-total{background:#e5eee7;padding:12px;border-radius:10px;margin:10px 0}.supplier-month-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid #cddacf}.supplier-month-total-row strong{text-align:right;white-space:nowrap}@media print{.supplier-month-line,.supplier-month-total{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.supplier-month-day{border:0;padding:0}.supplier-month-day h4{break-after:avoid}}
+</style><style>
+@page supplier-month-a4{size:A4 portrait;margin:10mm}
+@media print{
+ body>.print-area.supplier-print-compact{page:supplier-month-a4;font:9.5pt/1.2 Arial,sans-serif;color:#111;padding:0}
+ .supplier-print-compact>h2{font-size:13pt;line-height:1.2;margin:0 0 3mm;text-align:center;break-after:avoid}
+ .supplier-print-compact table{table-layout:fixed;margin:0;width:100%;border-collapse:collapse}
+ .supplier-print-compact th,.supplier-print-compact td{border:0.5pt solid #bbb;padding:1mm 0.8mm;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+ .supplier-print-compact th{font-size:8.5pt;background:#e8efe9}
+ .supplier-print-compact td:first-child,.supplier-print-compact th:first-child{text-align:left}
+ .supplier-print-compact .sp-day td{font-weight:bold;background:#e8efe9;text-align:left}
+ .supplier-print-compact .sp-day,.supplier-print-compact .sp-note{break-after:avoid}
+ .supplier-print-compact .sp-note td{font-size:8.5pt;text-align:left}
+ .supplier-print-compact .sp-day-total td{font-weight:bold;text-align:left;background:#f2f4f2}
+ .supplier-print-compact .sp-summary{margin-top:3mm;break-inside:avoid}
+ .supplier-print-compact .sp-summary h3{margin:0 0 1mm;font-size:11pt}
+ .supplier-print-compact .sp-summary th{width:29%;font-weight:normal;text-align:left}
+ .supplier-print-compact .sp-summary td{width:21%;font-weight:bold}
+ .supplier-print-compact .sp-summary p{margin:1mm 0;font-size:9pt}
+ .supplier-print-compact{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style></head>
 <body>
 <header>
@@ -71,7 +91,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
     <div id="panelExtra"></div>
   </section>
 </main>
-<footer>SAMO HANDEL · Wersja 3.46 · Niezależny projekt</footer>
+<footer>SAMO HANDEL · Wersja 3.47 · Niezależny projekt</footer>
 <script>
 const companyKey='samo_handel_company_v1';
 function companyLines(){try{const a=JSON.parse(localStorage.getItem(companyKey)||'null');if(Array.isArray(a)&&a.length===6&&a.every(v=>typeof v==='string'))return a;}catch{}return ['SAMO','','','','',''];}
@@ -107,7 +127,7 @@ function openTab(key){
  if(key==='sync'){renderCloud(extra);}
 }
 function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block'}
-function backupData(){return {application:'SAMO HANDEL',version:'3.46',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
+function backupData(){return {application:'SAMO HANDEL',version:'3.47',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
 function backupFilename(){return 'SAMO_HANDEL_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8)+'.json'}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFilename();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let backupFolder=null, backupQueue=Promise.resolve();
@@ -317,7 +337,7 @@ function supplierDayGroups(ds){
  for(const d of ds){const date=deliveryDate(d);if(!map.has(date))map.set(date,[]);map.get(date).push(d);}
  return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
 }
-function supplierImage(b,dates,month=null){
+function supplierImage(b,dates,month=null,summaryOnly=false){
  const ds=b.buyers.filter(d=>dates.includes(deliveryDate(d)));
  if(!ds.length){alert('Brak dostaw.');return;}
  const W=900, pad=32, inner=W-2*pad, red='#b51b1b', ink='#17251b', pale='#eef3ef', green='#e5eee7';
@@ -336,7 +356,7 @@ function supplierImage(b,dates,month=null){
  function block(rows,bg=null){return {rows,bg,h:24+rows.reduce((n,r)=>n+r.size+12,0)};}
  const titleRows=[...textRows('SAMO',48,true,red),...textRows('Dostawca: '+b.name,32,true,red),...(month?textRows('Zestawienie – '+monthLabel(month),30,true,red):[])];
  const header=block(titleRows), blocks=[];
- for(const [date,dd] of supplierDayGroups(ds)){
+ if(!summaryOnly)for(const [date,dd] of supplierDayGroups(ds)){
   for(const d of dd){
    const cash=d.paidCash===true;
    const detail=['Data dostawy: '+(date||'nieustalona'),cash?'ZAPŁACONO GOTÓWKĄ':'',month&&d.monthlyDoc?'Dokument: '+d.monthlyDoc:'',d.packagingIncluded===true?'CENA Z OPAKOWANIEM':''].filter(Boolean);
@@ -371,8 +391,8 @@ function supplierImage(b,dates,month=null){
   if(pages.length>1){c.font='24px Arial';c.fillStyle=ink;c.textAlign='right';c.fillText('Strona '+(idx+1)+' / '+pages.length,W-pad,canvas.height-24);}
   return canvas;
  });
- const filename=month?'SAMO_'+month:'SAMO_dostawa';
- if(canvases.length===1){showDocumentImage(canvases[0],filename+'.png',month?'WYŚLIJ ZESTAWIENIE':'WYŚLIJ DOSTAWĘ');return;}
+ const filename=summaryOnly?'SAMO_podsumowanie_'+month:month?'SAMO_'+month:'SAMO_dostawa';
+ if(canvases.length===1){showDocumentImage(canvases[0],filename+'.png',summaryOnly?'WYŚLIJ PODSUMOWANIE':month?'WYŚLIJ ZESTAWIENIE':'WYŚLIJ DOSTAWĘ');return;}
  showSupplierImagePages(canvases,filename);
 }
 async function showSupplierImagePages(canvases,name){
@@ -482,6 +502,41 @@ function supplierMonthBody(parent,b,month){
  for(const [label,value] of [['Liczba dostaw',ds.length],['Opakowania',t.count],['Kilogramy',kgFmt(t.kg)],['Netto',money(t.net)],['VAT',money(t.tax)],['BRUTTO',money(t.gross)],['Zapłacono gotówką',money(t.cash)],['Pozostałe (bez oznaczenia gotówka)',money(t.other)]]){const r=el('div',sum);r.className='supplier-month-total-row';el('span',r,label);el('strong',r,value);}
  if(t.missing)el('p',sum,'Uwaga: niepełne dane – podsumowanie obejmuje tylko znane pozycje.');
 }
+// A dedicated compact A4 print layout; screen and shared images remain unchanged.
+function supplierMonthPrint(parent,b,month){
+ parent.classList.add('supplier-print-compact');
+ const ds=monthSupplierDeliveries(b,month);
+ const table=el('table',parent),cg=el('colgroup',table);
+ for(const width of [22,7,9,10,14,12,12,14])el('col',cg).style.width=width+'%';
+ const hr=el('tr',el('thead',table));
+ for(const label of ['Owoce','Opak.','kg/op.','Waga kg','Cena/kg netto / brutto','Netto zł','VAT zł (%)','Brutto zł'])el('th',hr,label);
+ const body=el('tbody',table);
+ function fullRow(text,cls){const tr=el('tr',body);tr.className=cls;const td=el('td',tr,text);td.colSpan=8;return tr;}
+ function num(value){return value.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});}
+ function qty(value){return Number(value).toLocaleString('pl-PL',{maximumFractionDigits:6});}
+ for(const [date,dd] of supplierDayGroups(ds)){
+  fullRow('Data dostawy: '+date,'sp-day');
+  for(const d of dd){
+   const tags=[d.monthlyDoc?'Dokument: '+d.monthlyDoc:'',d.packagingIncluded?'CENA Z OPAKOWANIEM':'',d.paidCash?'ZAPŁACONO GOTÓWKĄ':''].filter(Boolean);
+   if(tags.length)fullRow(tags.join(' · '),'sp-note');
+   if(!d.items?.length){fullRow((deliveryFruits(d).join(', ')||'Brak pozycji')+' – brak danych rozliczenia','sp-note');continue;}
+   for(const x of d.items){
+    const c=calcLine(x);
+    if(![c.kg,c.net,c.gross,c.valueNet,c.valueGross,c.tax,Number(x.count)].every(Number.isFinite)){fullRow(x.fruit+' – niepełne dane','sp-note');continue;}
+    const tr=el('tr',body);
+    for(const v of [x.fruit,qty(x.count),qty(x.weight),qty(c.kg),num(c.net)+' / '+num(c.gross),num(c.valueNet),num(c.tax)+' ('+x.vat+'%)',num(c.valueGross)])el('td',tr,v);
+   }
+  }
+  const t=supplierTotals(dd);
+  fullRow('RAZEM DNIA: '+kgFmt(t.kg)+' | netto '+money(t.net)+' | VAT '+money(t.tax)+' | brutto '+money(t.gross)+(t.missing?' (częściowe)':''),'sp-day-total');
+ }
+ const t=supplierTotals(ds),sum=el('section',parent);sum.className='sp-summary';
+ el('h3',sum,'PODSUMOWANIE MIESIĄCA');
+ const st=el('table',sum),sb=el('tbody',st);
+ const pairs=[['Liczba dostaw',ds.length,'Opakowania',t.count],['Kilogramy',kgFmt(t.kg),'Netto',money(t.net)],['VAT',money(t.tax),'BRUTTO',money(t.gross)],['Zapłacono gotówką',money(t.cash),'Pozostałe (bez oznaczenia gotówka)',money(t.other)]];
+ for(const pair of pairs){const tr=el('tr',sb);pair.forEach((v,i)=>el(i%2?'td':'th',tr,v));}
+ if(t.missing)el('p',sum,'Uwaga: niepełne dane – podsumowanie obejmuje tylko znane pozycje.');
+}
 function renderMonthlySuppliers(parent,month,state){
  const section=el('details',parent);section.className='month-card';section.open=state.open;section.ontoggle=()=>{state.open=section.open;};el('summary',section,'ROZLICZENIA DOSTAWCÓW – '+monthLabel(month));
  const body=el('div',section);body.className='supplier-month-body';
@@ -499,7 +554,7 @@ function renderMonthlySuppliers(parent,month,state){
    const ds=monthSupplierDeliveries(b,month),t=supplierTotals(ds),box=el('details',out);box.className='buyer';const key=month+'|'+b.name;
    el('summary',box,b.name+' · '+ds.length+' dostaw · '+kgFmt(t.kg)+' · '+money(t.gross));box.open=!!select.value||state.expanded.has(key);
    const detail=el('div',box);let built=false;
-   function load(){if(built)return;built=true;supplierMonthBody(detail,b,month);btn(detail,'WYŚLIJ',()=>supplierImage(b,[...new Set(ds.map(deliveryDate))],month));btn(detail,'DRUKUJ',()=>printReport('Rozliczenie dostawcy – '+b.name+' – '+monthLabel(month),p=>supplierMonthBody(p,b,month)));}
+   function load(){if(built)return;built=true;supplierMonthBody(detail,b,month);const actions=el('div',detail);actions.className='actions';btn(actions,'WYŚLIJ CAŁOŚĆ',()=>supplierImage(b,[...new Set(ds.map(deliveryDate))],month));btn(actions,'WYŚLIJ PODSUMOWANIE',()=>supplierImage(b,[...new Set(ds.map(deliveryDate))],month,true));btn(actions,'DRUKUJ',()=>printReport('Rozliczenie dostawcy – '+b.name+' – '+monthLabel(month),p=>supplierMonthPrint(p,b,month)));}
    box.ontoggle=()=>{if(box.open){state.expanded.add(key);load();}else state.expanded.delete(key);};if(box.open)load();
   }
  }
