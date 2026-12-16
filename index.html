@@ -40,7 +40,9 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
 </style>
 <style>
 .annual-card{border:1px solid var(--line);border-radius:12px;background:white;margin:18px 0;overflow:hidden}.annual-card>h3{margin:0}.annual-card>p,.annual-detail>p{padding:0 12px}.annual-scroll{overflow-x:auto}.annual-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.annual-table td,.annual-table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.annual-table td:first-child,.annual-table th:first-child{text-align:left;white-space:normal}.annual-table thead,.annual-table tfoot{background:#e8efe9;color:var(--green)}.annual-table tbody tr:nth-child(even){background:var(--bg)}.annual-cost{color:#b51b1b}.annual-profit{color:#087b36;font-weight:bold}.annual-detail{margin:10px}.annual-detail summary{background:#e8efe9}.annual-detail h4{margin:12px 0}@media print{.annual-card{overflow:visible;margin:12px 0}.annual-scroll{overflow:visible}.annual-table{font-size:9pt}.annual-table td,.annual-table th{padding:4px!important;white-space:normal}.annual-card h3,.annual-detail h4{break-after:avoid}.annual-card .month-heading{color:#173b2b;background:#e8efe9}.annual-table tfoot{display:table-row-group}}
-</style><style>@page accounting{size:A4 portrait;margin:10mm} @media print{body>.print-area.accounting-compact{page:accounting;font:10pt/1.18 Arial,sans-serif;color:#111;padding:0}.accounting-compact>h2{font-size:14pt;margin:0 0 3mm;text-align:center}.accounting-compact .ac-note{font-size:8pt;margin:0 0 2mm}.accounting-compact .ac-card{border-top:1px solid #555;padding:1.5mm 0;margin:0}.accounting-compact h4{font-size:10pt;margin:0 0 1mm;break-after:avoid}.accounting-compact p{margin:0.7mm 0;font-size:9pt}.accounting-compact table{margin:0;font-size:10pt}.accounting-compact table td,.accounting-compact table th{border:0;border-bottom:0.5px solid #ccc;padding:0.65mm 1mm;text-align:left}.accounting-compact table td:last-child,.accounting-compact table th:last-child{text-align:right;white-space:nowrap}.accounting-compact table thead,.accounting-compact table tfoot{background:none;color:#111}.accounting-compact table tfoot{display:table-row-group}.accounting-compact .ac-check{font-weight:bold;break-inside:avoid;break-before:avoid}.accounting-compact .ac-total{border-top:1.5px solid #333;margin-top:2mm;padding-top:1.5mm;break-inside:avoid}.accounting-compact .kg-ok{color:#17632d}.accounting-compact .kg-bad{color:#a51e24}.accounting-compact table tr{break-inside:avoid}}</style></head>
+</style><style>@page accounting{size:A4 portrait;margin:10mm} @media print{body>.print-area.accounting-compact{page:accounting;font:10pt/1.18 Arial,sans-serif;color:#111;padding:0}.accounting-compact>h2{font-size:14pt;margin:0 0 3mm;text-align:center}.accounting-compact .ac-note{font-size:8pt;margin:0 0 2mm}.accounting-compact .ac-card{border-top:1px solid #555;padding:1.5mm 0;margin:0}.accounting-compact h4{font-size:10pt;margin:0 0 1mm;break-after:avoid}.accounting-compact p{margin:0.7mm 0;font-size:9pt}.accounting-compact table{margin:0;font-size:10pt}.accounting-compact table td,.accounting-compact table th{border:0;border-bottom:0.5px solid #ccc;padding:0.65mm 1mm;text-align:left}.accounting-compact table td:last-child,.accounting-compact table th:last-child{text-align:right;white-space:nowrap}.accounting-compact table thead,.accounting-compact table tfoot{background:none;color:#111}.accounting-compact table tfoot{display:table-row-group}.accounting-compact .ac-check{font-weight:bold;break-inside:avoid;break-before:avoid}.accounting-compact .ac-total{border-top:1.5px solid #333;margin-top:2mm;padding-top:1.5mm;break-inside:avoid}.accounting-compact .kg-ok{color:#17632d}.accounting-compact .kg-bad{color:#a51e24}.accounting-compact table tr{break-inside:avoid}}</style><style>
+.supplier-month-body{padding:12px}.supplier-month-controls{display:flex;flex-wrap:wrap;gap:12px}.supplier-month-controls label{flex:1;min-width:170px}.supplier-month-controls input,.supplier-month-controls select{width:100%;min-width:0}.supplier-month-day{border:1px solid #dce5dd;border-radius:10px;padding:12px;margin:12px 0}.supplier-month-day h4,.supplier-month-total h4{margin:0 0 8px;color:#b51b1b}.supplier-month-delivery{margin:8px 0}.supplier-month-line{background:#eef3ef;padding:10px;margin:6px 0;border-radius:6px;line-height:1.55;overflow-wrap:anywhere}.supplier-month-total{background:#e5eee7;padding:12px;border-radius:10px;margin:10px 0}.supplier-month-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid #cddacf}.supplier-month-total-row strong{text-align:right;white-space:nowrap}@media print{.supplier-month-line,.supplier-month-total{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.supplier-month-day{border:0;padding:0}.supplier-month-day h4{break-after:avoid}}
+</style></head>
 <body>
 <header>
   <div class="logo"><img src="./icon-192.png" alt="" width="80" height="80" style="border-radius:16px"></div>
@@ -69,7 +71,7 @@ input,select{padding:10px;border:1px solid var(--line);border-radius:8px;max-wid
     <div id="panelExtra"></div>
   </section>
 </main>
-<footer>SAMO HANDEL · Wersja 3.45 · Niezależny projekt</footer>
+<footer>SAMO HANDEL · Wersja 3.46 · Niezależny projekt</footer>
 <script>
 const companyKey='samo_handel_company_v1';
 function companyLines(){try{const a=JSON.parse(localStorage.getItem(companyKey)||'null');if(Array.isArray(a)&&a.length===6&&a.every(v=>typeof v==='string'))return a;}catch{}return ['SAMO','','','','',''];}
@@ -105,7 +107,7 @@ function openTab(key){
  if(key==='sync'){renderCloud(extra);}
 }
 function goHome(){document.getElementById('panel').classList.remove('active');document.getElementById('home').style.display='block'}
-function backupData(){return {application:'SAMO HANDEL',version:'3.45',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
+function backupData(){return {application:'SAMO HANDEL',version:'3.46',createdAt:new Date().toISOString(),data:{buyers,suppliers,fruits,incomeExpenses,company:companyLines()}}}
 function backupFilename(){return 'SAMO_HANDEL_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8)+'.json'}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFilename();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let backupFolder=null, backupQueue=Promise.resolve();
@@ -296,17 +298,96 @@ function deliveryDate(d){return d.date||d.start||''}
 function reportBlock(ds){const lines=[];let total=0,kg=0,count=0,missing=false;ds.forEach(d=>{if(Array.isArray(d.items)&&d.items.length){d.items.forEach(x=>{const c=calcLine(x);lines.push(supplierReportLine(x),'');total+=c.valueGross;kg+=c.kg;count+=Number(x.count)})}else{lines.push(...deliveryFruits(d),'Brak danych rozliczenia.','');missing=true}if(d.paidCash===true)lines.push('ZAPŁACONO GOTÓWKĄ – powyższa dostawa','')});return {lines,total,kg,count,missing}}
 function deliveryShareText(b,d){const date=deliveryDate(d);const one=reportBlock([d]);const day=reportBlock(date?b.buyers.filter(x=>deliveryDate(x)===date):[d]);return ['SAMO','DOSTAWA','Dostawca: '+b.name,'Data dostawy: '+(date||'nieustalona'),'',...one.lines,'Razem kilogramów: '+one.kg+' kg','DO ZAPŁATY BRUTTO – WSZYSTKIE DOSTAWY Z TEGO DNIA: '+money(day.total)+(day.missing?' (tylko rozliczone pozycje)':'')].join('\n')}
 function supplierShareText(b){const lines=['SAMO','ZESTAWIENIE','Dostawca: '+b.name];const dates=[...new Set(b.buyers.map(deliveryDate))].sort();dates.forEach(date=>{const day=reportBlock(b.buyers.filter(d=>deliveryDate(d)===date));lines.push('','Data dostawy: '+(date||'nieustalona'),'',...day.lines,'Razem kilogramów: '+day.kg+' kg','DO ZAPŁATY BRUTTO ZA DZIEŃ: '+money(day.total)+(day.missing?' (tylko rozliczone pozycje)':''))});if(!dates.length)lines.push('Brak dostaw.');return lines.join('\n')}
-function supplierImage(b,dates){
- const sections=dates.map(date=>{const ds=b.buyers.filter(d=>deliveryDate(d)===date);return {date,ds,summary:reportBlock(ds),rows:ds.flatMap(d=>{const rows=d.items?.length?d.items.map(x=>({x,c:calcLine(x)})):deliveryFruits(d).map(fruit=>({x:{fruit},c:null}));if(d.paidCash===true)rows.push({paid:true});return rows;})}});
- if(!sections.length){alert('Brak dostaw.');return}
- const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=160+sections.reduce((n,g)=>n+150+g.rows.length*62,0);const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);
- const text=(v,x,y,size=24,bold=false,color='#17251b',max)=>{c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px Arial';if(max)c.fillText(String(v),x,y,max);else c.fillText(String(v),x,y)};
- text('SAMO',32,55,42,true,'#b51b1b');text('Dostawca: '+b.name,32,104,30,true,'#b51b1b',1330);let y=145;
- const xs=[32,500,715,930,1140];const heads=['Odmiana / rozmiar','Kg / opak.','Opakowania','Kilogramy','Brutto / kg'];
- for(const g of sections){text('Data dostawy: '+(g.date||'nieustalona'),32,y+30,27,true,'#b51b1b');y+=45;c.fillStyle='#e5eee7';c.fillRect(20,y,1360,45);heads.forEach((v,i)=>text(v,xs[i],y+29,22,true));y+=45;
- for(const {x,c:line,paid} of g.rows){if(paid){c.fillStyle='#fff1f1';c.fillRect(20,y,1360,60);text('ZAPŁACONO GOTÓWKĄ – powyższa dostawa',32,y+37,26,true,'#b51b1b');y+=62;continue;}c.fillStyle='#f1f5f2';c.fillRect(20,y,1360,60);const vals=[x.fruit,line?x.weight+' kg':'—',line?x.count+' szt.':'—',line?line.kg+' kg':'—',line?money(line.gross):'—'];vals.forEach((v,i)=>text(v,xs[i],y+37,24,false,'#17251b',(xs[i+1]||1380)-xs[i]-12));y+=62;}
- c.fillStyle='#e5eee7';c.fillRect(20,y,1360,58);text('RAZEM: '+g.summary.kg+' kg',32,y+35,25,true);text('Wartość brutto: '+money(g.summary.total)+(g.summary.missing?' (częściowa)':''),650,y+35,25,true,'#17251b',700);y+=60;}
- showDocumentImage(canvas,'SAMO_dostawa.png','WYŚLIJ DOSTAWĘ');
+// Compact supplier documents: same amounts as the source deliveries.
+function supplierTotals(ds){
+ const t={kg:0,count:0,net:0,tax:0,gross:0,cash:0,other:0,missing:0};
+ for(const d of ds){
+  if(!d.items?.length){t.missing++;continue;}
+  for(const x of d.items){
+   const c=calcLine(x);
+   if(![c.kg,c.valueNet,c.tax,c.valueGross,Number(x.count)].every(Number.isFinite)){t.missing++;continue;}
+   t.kg+=c.kg;t.count+=Number(x.count);t.net+=c.valueNet;t.tax+=c.tax;t.gross+=c.valueGross;t[d.paidCash===true?'cash':'other']+=c.valueGross;
+  }
+ }
+ for(const k of ['net','tax','gross','cash','other'])t[k]=roundMoney(t[k]);
+ return t;
+}
+function supplierDayGroups(ds){
+ const map=new Map();
+ for(const d of ds){const date=deliveryDate(d);if(!map.has(date))map.set(date,[]);map.get(date).push(d);}
+ return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function supplierImage(b,dates,month=null){
+ const ds=b.buyers.filter(d=>dates.includes(deliveryDate(d)));
+ if(!ds.length){alert('Brak dostaw.');return;}
+ const W=900, pad=32, inner=W-2*pad, red='#b51b1b', ink='#17251b', pale='#eef3ef', green='#e5eee7';
+ const scratch=document.createElement('canvas').getContext('2d');
+ function wrap(v,size,bold,max=inner-40){
+  scratch.font=(bold?'bold ':'')+size+'px Arial';
+  const lines=[];let line='';
+  for(const word of String(v).split(/\s+/)){
+   const combined=line?line+' '+word:word;
+   if(scratch.measureText(combined).width<=max){line=combined;continue;}
+   if(line)lines.push(line);line='';
+   for(const ch of word){if(scratch.measureText(line+ch).width>max&&line){lines.push(line);line='';}line+=ch;}
+  }if(line)lines.push(line);return lines.length?lines:[''];
+ }
+ function textRows(v,size,bold,color=ink){return wrap(v,size,bold).map(text=>({text,size,bold,color}));}
+ function block(rows,bg=null){return {rows,bg,h:24+rows.reduce((n,r)=>n+r.size+12,0)};}
+ const titleRows=[...textRows('SAMO',48,true,red),...textRows('Dostawca: '+b.name,32,true,red),...(month?textRows('Zestawienie – '+monthLabel(month),30,true,red):[])];
+ const header=block(titleRows), blocks=[];
+ for(const [date,dd] of supplierDayGroups(ds)){
+  for(const d of dd){
+   const cash=d.paidCash===true;
+   const detail=['Data dostawy: '+(date||'nieustalona'),cash?'ZAPŁACONO GOTÓWKĄ':'',month&&d.monthlyDoc?'Dokument: '+d.monthlyDoc:'',d.packagingIncluded===true?'CENA Z OPAKOWANIEM':''].filter(Boolean);
+   const prefix=detail.flatMap((v,i)=>textRows(v,i===0?30:24,true,red));
+   const items=d.items?.length?d.items:deliveryFruits(d).map(fruit=>({fruit}));
+   if(!items.length)items.push({fruit:'Brak danych rozliczenia'});
+   items.forEach((x,i)=>{
+    const rows=[...(i===0?prefix:textRows((date||'nieustalona')+(cash?' · GOTÓWKA':''),24,true,red)),...textRows(x.fruit,34,true)];
+    const c=calcLine(x);
+    if([c.kg,c.gross,c.valueGross,Number(x.count)].every(Number.isFinite)){
+     rows.push(...textRows(x.count+' opak. × '+x.weight+' kg   |   '+kgFmt(c.kg),30,false),...textRows(money(c.gross)+'/kg brutto   |   '+money(c.valueGross),32,true));
+     if(month)rows.push(...textRows('Netto: '+money(c.valueNet)+'  |  VAT '+x.vat+'%: '+money(c.tax),24,false));
+    }else rows.push(...textRows('Brak danych rozliczenia',28,false,red));
+    blocks.push(block(rows,pale));
+   });
+  }
+  const t=supplierTotals(dd);
+  blocks.push(block([...textRows('RAZEM '+(date||''),26,true),...textRows(kgFmt(t.kg)+'  |  '+money(t.gross)+' brutto',34,true),...(t.missing?textRows('Niepełne dane – suma znanych pozycji',24,true,red):[])],green));
+ }
+ if(month){
+  const t=supplierTotals(ds);
+  blocks.push(block([...textRows('PODSUMOWANIE MIESIĄCA',34,true),...textRows(t.count+' opak.  |  '+kgFmt(t.kg),30,true),...textRows('Netto: '+money(t.net),30,false),...textRows('VAT: '+money(t.tax),30,false),...textRows('BRUTTO: '+money(t.gross),44,true),...textRows('Zapłacono gotówką: '+money(t.cash),28,true,red),...textRows('Pozostałe (bez oznaczenia gotówka): '+money(t.other),28,true),...(t.missing?textRows('Niepełne dane – suma znanych pozycji',24,true,red):[])],green));
+ }
+ // Limit the height of each image so messaging apps do not shrink long reports into tiny text.
+ const pages=[];let current=[],height=header.h+100;
+ for(const b of blocks){if(current.length&&height+b.h+14>1400){pages.push(current);current=[];height=header.h+100;}current.push(b);height+=b.h+14;}if(current.length)pages.push(current);
+ const canvases=pages.map((page,idx)=>{
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=Math.max(840,header.h+100+page.reduce((n,b)=>n+b.h+14,0));
+  const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,canvas.height);let y=20;
+  function draw(b){if(b.bg){c.fillStyle=b.bg;c.fillRect(pad,y,inner,b.h);}let yy=y+12;for(const row of b.rows){c.fillStyle=row.color;c.font=(row.bold?'bold ':'')+row.size+'px Arial';yy+=row.size;c.fillText(row.text,pad+20,yy);yy+=12;}y+=b.h+14;}
+  draw(header);for(const b of page)draw(b);
+  if(pages.length>1){c.font='24px Arial';c.fillStyle=ink;c.textAlign='right';c.fillText('Strona '+(idx+1)+' / '+pages.length,W-pad,canvas.height-24);}
+  return canvas;
+ });
+ const filename=month?'SAMO_'+month:'SAMO_dostawa';
+ if(canvases.length===1){showDocumentImage(canvases[0],filename+'.png',month?'WYŚLIJ ZESTAWIENIE':'WYŚLIJ DOSTAWĘ');return;}
+ showSupplierImagePages(canvases,filename);
+}
+async function showSupplierImagePages(canvases,name){
+ const blobs=await Promise.all(canvases.map(c=>new Promise(resolve=>c.toBlob(resolve,'image/png'))));
+ if(blobs.some(b=>!b)){alert('Nie udało się utworzyć obrazów.');return;}
+ const files=blobs.map((b,i)=>new File([b],name+'_'+(i+1)+'.png',{type:'image/png'}));
+ const urls=blobs.map(b=>URL.createObjectURL(b));
+ const dialog=document.createElement('dialog');dialog.style.cssText='width:min(92vw,520px);max-height:90vh;border:1px solid #ccd8ce;border-radius:20px;padding:16px';
+ el('h3',dialog,'WYŚLIJ ZESTAWIENIE');el('p',dialog,'Stron: '+files.length+' – czytelne obrazy do wysłania razem.');
+ const actions=el('div',dialog);const canShare=()=>!!navigator.canShare?.({files});
+ if(canShare())btn(actions,'UDOSTĘPNIJ WSZYSTKIE',async()=>{try{await navigator.share({files,title:'SAMO – zestawienie'});}catch(e){if(e.name!=='AbortError')alert('Zapisz strony i dołącz je ręcznie.');}});
+ else el('p',dialog,'Zapisz strony i dołącz je do wiadomości WhatsApp lub e-mail.');
+ const preview=el('div',dialog);
+ files.forEach((f,i)=>{const a=el('div',preview);el('strong',a,'Strona '+(i+1)+' / '+files.length);const img=el('img',a);img.src=urls[i];img.style.cssText='width:100%;display:block;max-height:55vh;object-fit:contain';btn(a,'ZAPISZ STRONĘ '+(i+1),()=>{const link=document.createElement('a');link.href=urls[i];link.download=f.name;link.click();});});
+ btn(dialog,'Zamknij',()=>dialog.close(),'secondary');dialog.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));dialog.remove();};document.body.appendChild(dialog);dialog.showModal();
 }
 function shareDelivery(b,d){supplierImage(b,[deliveryDate(d)])}
 function shareSupplier(b){supplierImage(b,[...new Set(b.buyers.map(deliveryDate))].sort())}
@@ -323,7 +404,7 @@ function showShare(text,title='Dostawa'){
  if(navigator.share)tile('Udostępnij','share','#0e7490',async()=>{try{await navigator.share({title:'SAMO',text});dialog.close()}catch(e){if(e.name!=='AbortError')alert('Nie udało się udostępnić. Wybierz inną opcję.')}});
  btn(dialog,'Zamknij',()=>dialog.close(),'secondary');dialog.onclose=()=>dialog.remove();document.body.appendChild(dialog);dialog.showModal();
 }
-async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.41','3.42','3.43','3.44','3.45'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
+async function restoreBackup(e){try{const file=e.target.files[0];if(!file)return;const x=JSON.parse(await file.text());const a=x.data?.buyers;if(x.application!=='SAMO HANDEL'||!Array.isArray(a)||!a.every(b=>typeof b.name==='string'&&Array.isArray(b.suppliers)&&b.suppliers.every(d=>typeof d.name==='string'&&typeof d.start==='string'&&typeof d.end==='string')))throw Error();const b=x.data?.suppliers??[];if(!Array.isArray(b)||!b.every(v=>typeof v.name==='string'&&Array.isArray(v.buyers)&&v.buyers.every(d=>typeof d.name==='string'&&(typeof d.date==='string'||(typeof d.start==='string'&&typeof d.end==='string')))))throw Error();const c=x.data?.fruits??[];if(!Array.isArray(c)||!c.every(v=>typeof v==='string')||!b.every(v=>v.buyers.every(d=>(d.fruit===undefined||typeof d.fruit==='string')&&(d.fruits===undefined||(Array.isArray(d.fruits)&&d.fruits.every(x=>typeof x==='string'))))))throw Error();const expenses=x.data?.incomeExpenses??[];if(!Array.isArray(expenses)||!expenses.every(v=>typeof v.date==='string'&&typeof v.name==='string'&&Number.isFinite(v.amount)&&v.amount>=0))throw Error();if(confirm('Zastąpić aktualne dane danymi z kopii?')){if(Array.isArray(x.data.company)&&x.data.company.length===6&&x.data.company.every(v=>typeof v==='string'))localStorage.setItem(companyKey,JSON.stringify(x.data.company));incomeExpenses=expenses;saveIncome();buyers=a;suppliers=b;fruits=['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','3.16','3.17','3.18','3.19','3.20','3.21','3.23','3.26','3.29','3.30','3.31','3.32','3.33','3.34','3.36','3.38','3.41','3.42','3.43','3.44','3.46'].includes(x.version)?c:['2.6','2.7','2.8','2.9','3.0'].includes(x.version)?[...new Set([...c,...newPears])]:[...new Set([...initialFruits,...c])];save();saveSuppliers();saveFruits();alert('Odtworzono dane.')}}catch(e){alert('Nieprawidłowy plik kopii zapasowej.')} }
 
 function kgFmt(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:6})+' kg'}
 function kgInfo(d){let kg=0,missing=0;if(!Array.isArray(d.items)||!d.items.length)return {kg:0,missing:1};for(const x of d.items){const n=Number(x.count),w=Number(x.weight);if(!String(x.fruit||'').trim()||!Number.isFinite(n)||!Number.isFinite(w)||n<=0||w<=0){missing++;continue}kg+=n*w}return {kg,missing}}
@@ -373,7 +454,58 @@ function monthlyGroups(){
 function monthlyValues(g){let kg=0,cost=0,packKg=0,missing=false;const suppliersMap=new Map();for(const {supplier,delivery:d} of g.matches){let v= suppliersMap.get(supplier)||{name:supplier,amount:0,kg:0,missing:false,ds:[]};v.ds.push(d);const info=kgInfo(d);v.kg+=info.kg;kg+=info.kg;if(d.packagingIncluded!==true)packKg+=info.kg;if(info.missing){v.missing=true;missing=true;}for(const x of d.items||[]){const c=calcLine(x);if(!Number.isFinite(c.valueGross)){missing=v.missing=true;continue;}v.amount+=c.valueGross;cost+=c.valueGross;}suppliersMap.set(supplier,v);}
  const meta=g.b.monthlyMeta?.[g.key]||{};const prices=g.b.salesPrices?.[g.key]||{};const rows=buyerSalesRows(g.matches);const auto=g.period&&!g.overlap&&!missing&&rows.length&&rows.every(x=>Number.isFinite(prices[x.key]))?roundMoney(rows.reduce((n,x)=>n+roundMoney(x.kg*prices[x.key]),0)):null;const sale=Number.isFinite(meta.sale)?meta.sale:auto;const packaging=meta.packagingIncluded===true?0:roundMoney(packKg*0.25);return {suppliers:[...suppliersMap.values()].sort((a,b)=>a.name.localeCompare(b.name,'pl')),kg,cost:roundMoney(cost),packaging,sale,auto,missing,profit:sale===null||missing||g.overlap?null:roundMoney(sale-packaging-cost),meta};}
 function monthLabel(value){const [year,number]=value.split('-');const names=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];return names[Number(number)-1]?names[Number(number)-1]+' '+year:value;}
-function renderMonthly(){const root=document.getElementById('panelExtra');root.replaceChildren();const f=el('form',root);const now=new Date();const month=el('select',el('label',f,'Miesiąc'));const year=field(f,'Rok','number',String(now.getFullYear()));year.min='1900';year.max='9999';year.step='1';function fillMonths(){const selected=month.value.slice(-2)||String(now.getMonth()+1).padStart(2,'0');month.replaceChildren();for(let i=1;i<=12;i++){const value=year.value+'-'+String(i).padStart(2,'0');el('option',month,monthLabel(value)).value=value;}month.value=year.value+'-'+selected;}fillMonths();year.onchange=()=>{if(year.checkValidity()&&year.value){fillMonths();refresh();}};const result=el('div',root);function groups(){return monthlyGroups().filter(g=>g.date.slice(0,7)===month.value)}let accountingOpen=false;function refresh(){result.replaceChildren();renderMonthlyTable(result,groups(),month.value,false,refresh);const section=el('details',result);section.className='month-card';section.open=accountingOpen;section.ontoggle=()=>{accountingOpen=section.open;};el('summary',section,'ZESTAWIENIE DLA KSIĘGOWOŚCI');renderAccounting(section,accountingGroups(month.value),month.value,false,refresh);btn(section,'DRUKUJ DLA KSIĘGOWOŚCI',()=>printReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccountingCompact(p,accountingGroups(month.value),month.value)));btn(section,'WYŚLIJ DLA KSIĘGOWOŚCI',()=>shareBuiltReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccounting(p,accountingGroups(month.value),month.value,true)));}month.onchange=refresh;submit(f,'Pokaż miesiąc',refresh);btn(f,'DRUKUJ MIESIĄC',()=>printReport('Miesięczne zestawienie – '+monthLabel(month.value),p=>renderMonthlyTable(p,groups(),month.value,true,()=>{})));refresh();}
+function renderMonthly(){const root=document.getElementById('panelExtra');root.replaceChildren();const f=el('form',root);const now=new Date();const month=el('select',el('label',f,'Miesiąc'));const year=field(f,'Rok','number',String(now.getFullYear()));year.min='1900';year.max='9999';year.step='1';function fillMonths(){const selected=month.value.slice(-2)||String(now.getMonth()+1).padStart(2,'0');month.replaceChildren();for(let i=1;i<=12;i++){const value=year.value+'-'+String(i).padStart(2,'0');el('option',month,monthLabel(value)).value=value;}month.value=year.value+'-'+selected;}fillMonths();year.onchange=()=>{if(year.checkValidity()&&year.value){fillMonths();refresh();}};const result=el('div',root);function groups(){return monthlyGroups().filter(g=>g.date.slice(0,7)===month.value)}let accountingOpen=false;const supplierState={open:false,query:'',selected:'',expanded:new Set()};function refresh(){result.replaceChildren();renderMonthlyTable(result,groups(),month.value,false,refresh);renderMonthlySuppliers(result,month.value,supplierState);const section=el('details',result);section.className='month-card';section.open=accountingOpen;section.ontoggle=()=>{accountingOpen=section.open;};el('summary',section,'ZESTAWIENIE DLA KSIĘGOWOŚCI');renderAccounting(section,accountingGroups(month.value),month.value,false,refresh);btn(section,'DRUKUJ DLA KSIĘGOWOŚCI',()=>printReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccountingCompact(p,accountingGroups(month.value),month.value)));btn(section,'WYŚLIJ DLA KSIĘGOWOŚCI',()=>shareBuiltReport('Zestawienie dla księgowości – '+monthLabel(month.value),p=>renderAccounting(p,accountingGroups(month.value),month.value,true)));}month.onchange=refresh;submit(f,'Pokaż miesiąc',refresh);btn(f,'DRUKUJ MIESIĄC',()=>printReport('Miesięczne zestawienie – '+monthLabel(month.value),p=>renderMonthlyTable(p,groups(),month.value,true,()=>{})));refresh();}
+function monthSupplierDeliveries(b,month){return b.buyers.filter(d=>deliveryDate(d).slice(0,7)===month);}
+function supplierMonthBody(parent,b,month){
+ const ds=monthSupplierDeliveries(b,month);
+ for(const [date,dd] of supplierDayGroups(ds)){
+  const day=el('section',parent);day.className='supplier-month-day';
+  el('h4',day,'Data dostawy: '+date);
+  for(const d of dd){
+   const delivery=el('div',day);delivery.className='supplier-month-delivery';
+   const tags=[d.monthlyDoc,d.packagingIncluded?'CENA Z OPAKOWANIEM':'',d.paidCash?'ZAPŁACONO GOTÓWKĄ':''].filter(Boolean);
+   if(tags.length){const tag=el('strong',delivery,tags.join(' · '));tag.style.color='#b51b1b';}
+   if(!d.items?.length){el('p',delivery,deliveryFruits(d).join(', ')+' – brak danych rozliczenia');continue;}
+   for(const x of d.items){
+    const c=calcLine(x),line=el('div',delivery);line.className='supplier-month-line';
+    el('strong',line,x.fruit);
+    if(![c.kg,c.net,c.gross,c.valueNet,c.valueGross,c.tax].every(Number.isFinite)){el('p',line,'Niepełne dane');continue;}
+    el('div',line,x.count+' opak. × '+x.weight+' kg  |  '+kgFmt(c.kg));
+    el('div',line,'Cena/kg: '+money(c.net)+' netto  |  '+money(c.gross)+' brutto');
+    el('div',line,'Netto: '+money(c.valueNet)+'  |  VAT '+x.vat+'%: '+money(c.tax));
+    el('strong',line,'Brutto: '+money(c.valueGross));
+   }
+  }
+  const t=supplierTotals(dd);el('strong',day,'RAZEM DNIA: '+kgFmt(t.kg)+'  |  '+money(t.gross)+' brutto'+(t.missing?' (częściowe)':''));
+ }
+ const t=supplierTotals(ds),sum=el('div',parent);sum.className='supplier-month-total';el('h4',sum,'PODSUMOWANIE – '+monthLabel(month));
+ for(const [label,value] of [['Liczba dostaw',ds.length],['Opakowania',t.count],['Kilogramy',kgFmt(t.kg)],['Netto',money(t.net)],['VAT',money(t.tax)],['BRUTTO',money(t.gross)],['Zapłacono gotówką',money(t.cash)],['Pozostałe (bez oznaczenia gotówka)',money(t.other)]]){const r=el('div',sum);r.className='supplier-month-total-row';el('span',r,label);el('strong',r,value);}
+ if(t.missing)el('p',sum,'Uwaga: niepełne dane – podsumowanie obejmuje tylko znane pozycje.');
+}
+function renderMonthlySuppliers(parent,month,state){
+ const section=el('details',parent);section.className='month-card';section.open=state.open;section.ontoggle=()=>{state.open=section.open;};el('summary',section,'ROZLICZENIA DOSTAWCÓW – '+monthLabel(month));
+ const body=el('div',section);body.className='supplier-month-body';
+ const list=suppliers.filter(b=>monthSupplierDeliveries(b,month).length).sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));
+ const controls=el('div',body);controls.className='supplier-month-controls';
+ const search=el('input',el('label',controls,'Wyszukaj dostawcę'));search.type='search';search.placeholder='Wpisz nazwę dostawcy';search.value=state.query;
+ const select=el('select',el('label',controls,'Wybierz dostawcę z listy'));
+ const out=el('div',body);
+ const normalize=v=>v.toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+ function filtered(){return list.filter(b=>normalize(b.name).includes(normalize(search.value.trim())));}
+ function draw(){
+  out.replaceChildren();const l=filtered().filter(b=>!select.value||b.name===select.value);
+  if(!l.length){el('p',out,'Brak dostawców pasujących do wyboru w tym miesiącu.');return;}
+  for(const b of l){
+   const ds=monthSupplierDeliveries(b,month),t=supplierTotals(ds),box=el('details',out);box.className='buyer';const key=month+'|'+b.name;
+   el('summary',box,b.name+' · '+ds.length+' dostaw · '+kgFmt(t.kg)+' · '+money(t.gross));box.open=!!select.value||state.expanded.has(key);
+   const detail=el('div',box);let built=false;
+   function load(){if(built)return;built=true;supplierMonthBody(detail,b,month);btn(detail,'WYŚLIJ',()=>supplierImage(b,[...new Set(ds.map(deliveryDate))],month));btn(detail,'DRUKUJ',()=>printReport('Rozliczenie dostawcy – '+b.name+' – '+monthLabel(month),p=>supplierMonthBody(p,b,month)));}
+   box.ontoggle=()=>{if(box.open){state.expanded.add(key);load();}else state.expanded.delete(key);};if(box.open)load();
+  }
+ }
+ function updateOptions(){const old=state.selected;select.replaceChildren();el('option',select,'— wszyscy dostawcy —').value='';for(const b of filtered())el('option',select,b.name).value=b.name;select.value=filtered().some(b=>b.name===old)?old:'';state.selected=select.value;draw();}
+ search.oninput=()=>{state.query=search.value;state.selected='';updateOptions();};select.onchange=()=>{state.selected=select.value;draw();};updateOptions();
+}
 function reportText(root){return [...root.querySelectorAll('h2,h3,h4,p,table')].map(n=>n.tagName==='TABLE'?[...n.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join(' | ')).join('\n'):n.textContent.trim()).filter(Boolean).join('\n\n');}
 function shareBuiltReport(title,build){const temp=document.createElement('div');build(temp);showShare('SAMO HANDEL – '+title+'\n\n'+reportText(temp),title);}
 function accountingValues(g){
